@@ -181,3 +181,9 @@ dialog::backdrop { background: #000; }
   .fade { animation: none; }
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* 本の案内 */
+.book { margin: 30px 0 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+.book-label { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.book-text { margin: 0 0 12px; font-size: 14px; line-height: 1.7; }
+.book-btn { display: block; min-height: 46px; padding: 12px; text-align: center; text-decoration: none; }

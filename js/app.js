@@ -75,6 +75,16 @@
     return new URL(relative, document.baseURI).href;
   }
 
+  // 本の案内（2026-11-27：最初の1円への道。Kindle版にはこの本だけの4話がある）
+  var BOOK_URL = "https://www.amazon.co.jp/dp/B0HQVZPLQC";
+  function bookBox() {
+    return el("div", { class: "book" }, [
+      el("p", { class: "book-label", text: "本で読む" }),
+      el("p", { class: "book-text", text: "Kindle本『MYSTERY 60 解いたあとでゾッとする十二の謎』。この本でしか読めない四話を収めています。250円。" }),
+      el("a", { class: "btn primary book-btn", href: BOOK_URL, target: "_blank", rel: "noopener", text: "Amazonで見る" })
+    ]);
+  }
+
   // 真相に触れない文面だけを共有する
   function shareBox(label, text, url) {
     var encoded = encodeURIComponent(text);
@@ -147,6 +157,7 @@
           function () { location.hash = "#/case/" + CASES[nextIndex].id; }
         ),
         list,
+        bookBox(),
         el("div", { class: "home-foot" }, [
           el("p", { text: "すべて創作です。実在の人物・団体とは関係ありません。文章と画像はAIを使って制作しました。進み具合はこの端末のブラウザにだけ保存されます。" }),
           done ? button("進み具合を消す", "text-button", function () {
@@ -256,6 +267,7 @@
             : "「" + c.title + "」、解けませんでした。") + "\nあなたは解けますか。\n#MYSTERY60",
           pageUrl("c/" + c.id + "/")
         ),
+        bookBox(),
         el("div", { class: "next-row" }, [
           nextButton,
           button("事件一覧へ", "btn wide", function () { location.hash = "#/"; })
