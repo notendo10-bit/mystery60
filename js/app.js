@@ -159,6 +159,7 @@
         list,
         bookBox(),
         el("div", { class: "home-foot" }, [
+          el("p", {}, [document.createTextNode("つくっているところ："), el("a", { href: "https://notendo.pages.dev", target: "_blank", rel: "noopener", text: "のうてん堂" })]),
           el("p", { text: "すべて創作です。実在の人物・団体とは関係ありません。文章と画像はAIを使って制作しました。進み具合はこの端末のブラウザにだけ保存されます。" }),
           done ? button("進み具合を消す", "text-button", function () {
             if (window.confirm("進み具合を消して、最初からにしますか？")) {
