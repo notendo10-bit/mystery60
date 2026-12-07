@@ -84,6 +84,10 @@
       el("a", { class: "btn primary book-btn", href: BOOK_URL, target: "_blank", rel: "noopener", text: "Amazonで見る" })
     ]);
   }
+  // 05出版部の本の案内（2026-12-07：トップだけに1行）
+  function otherBook() {
+    return el("p", { class: "book-other" }, [el("a", { href: "https://www.amazon.co.jp/dp/B0HTKHJLKY", target: "_blank", rel: "noopener", text: "小田原が舞台の歴史ミステリー『うつりぎ書房と未完の歴史 一』（Kindle 499円・読み放題）" })]);
+  }
 
   // 真相に触れない文面だけを共有する
   function shareBox(label, text, url) {
@@ -158,6 +162,7 @@
         ),
         list,
         bookBox(),
+        otherBook(),
         el("div", { class: "home-foot" }, [
           el("p", {}, [document.createTextNode("つくっているところ："), el("a", { href: "https://notendo.pages.dev", target: "_blank", rel: "noopener", text: "のうてん堂" })]),
           el("p", { text: "すべて創作です。実在の人物・団体とは関係ありません。文章と画像はAIを使って制作しました。進み具合はこの端末のブラウザにだけ保存されます。" }),
