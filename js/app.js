@@ -262,6 +262,7 @@
         sub,
         el("div", { class: "truth" }, (status === "solved" ? [el("h3", { class: "block-label", text: "真相" })] : []).concat(paragraphs(c.truth))),
         el("div", { class: "after" }, paragraphs(c.after)),
+        bookBox(), // 2026-12-14：11/27以降0冊のため、余韻のすぐ下へ移した（前は共有の下）
         c.note ? el("details", { class: "note" }, [
           el("summary", { text: "この話に出てきた、本当のこと" }),
           el("p", { text: c.note })
@@ -273,7 +274,6 @@
             : "「" + c.title + "」、解けませんでした。") + "\nあなたは解けますか。\n#MYSTERY60",
           pageUrl("c/" + c.id + "/")
         ),
-        bookBox(),
         el("div", { class: "next-row" }, [
           nextButton,
           button("事件一覧へ", "btn wide", function () { location.hash = "#/"; })
